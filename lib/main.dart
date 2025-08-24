@@ -18,12 +18,25 @@ class MyApp extends StatelessWidget {
   }
 }
 
+class Task {
+  String title; 
+  bool isCompleted; 
+
+  Task({required this.title, this.isCompleted = false});
+}
+
 // Main Home Screen (Stateless for now)
 class TodoHomeScreen extends StatelessWidget {
   const TodoHomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    List<Task> tasks = [
+      Task(title: 'Task 1', isCompleted: false),
+      Task(title: 'Task 2', isCompleted: true),
+      Task(title: 'Task 3', isCompleted: false),
+    ];
+
     return Scaffold(
       appBar: AppBar(title: Text('Flutter Todo Workshop'), backgroundColor: Colors.blue),
       body: Center(
