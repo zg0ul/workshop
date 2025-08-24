@@ -47,6 +47,13 @@ class _TodoHomeScreenState extends State<TodoHomeScreen> {
     });
   }
 
+  // Delete task
+  void _deleteTask(int index) {
+    setState(() {
+      tasks.removeAt(index);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -88,6 +95,7 @@ class _TodoHomeScreenState extends State<TodoHomeScreen> {
         style: TextStyle(decoration: task.isCompleted ? TextDecoration.lineThrough : TextDecoration.none),
       ),
       onTap: () => _toggleTask(index),
+      trailing: IconButton(icon: Icon(Icons.delete_outline), onPressed: () => _deleteTask(index)),
     );
   }
 }
