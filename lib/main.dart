@@ -58,23 +58,27 @@ class _TodoHomeScreenState extends State<TodoHomeScreen> {
               child: ListView.builder(
                 itemCount: tasks.length,
                 itemBuilder: (context, index) {
-                  Task task = tasks[index];
-
-                  return ListTile(
-                    leading: Icon(
-                      task.isCompleted ? Icons.check_box : Icons.check_box_outline_blank,
-                      color: task.isCompleted ? Colors.green : Colors.grey,
-                    ),
-                    title: Text(
-                      task.title,
-                      style: TextStyle(decoration: task.isCompleted ? TextDecoration.lineThrough : TextDecoration.none),
-                    ),
-                  );
+                  return _buildTaskItem(index);
                 },
               ),
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  ListTile _buildTaskItem(int index) {
+    Task task = tasks[index];
+
+    return ListTile(
+      leading: Icon(
+        task.isCompleted ? Icons.check_box : Icons.check_box_outline_blank,
+        color: task.isCompleted ? Colors.green : Colors.grey,
+      ),
+      title: Text(
+        task.title,
+        style: TextStyle(decoration: task.isCompleted ? TextDecoration.lineThrough : TextDecoration.none),
       ),
     );
   }
