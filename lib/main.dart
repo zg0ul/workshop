@@ -40,6 +40,13 @@ class _TodoHomeScreenState extends State<TodoHomeScreen> {
     Task(title: 'Task 3', isCompleted: false),
   ];
 
+  // Toggle task completion
+  void _toggleTask(int index) {
+    setState(() {
+      tasks[index].isCompleted = !tasks[index].isCompleted;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -80,6 +87,7 @@ class _TodoHomeScreenState extends State<TodoHomeScreen> {
         task.title,
         style: TextStyle(decoration: task.isCompleted ? TextDecoration.lineThrough : TextDecoration.none),
       ),
+      onTap: () => _toggleTask(index),
     );
   }
 }
