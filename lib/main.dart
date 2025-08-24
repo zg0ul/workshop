@@ -128,4 +128,10 @@ class _TodoHomeScreenState extends State<TodoHomeScreen> {
       trailing: IconButton(icon: Icon(Icons.delete_outline), onPressed: () => _deleteTask(index)),
     );
   }
+
+  @override
+  void dispose() {
+    _taskController.dispose();
+    super.dispose();
+  }
 }
