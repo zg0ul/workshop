@@ -19,35 +19,60 @@ class MyApp extends StatelessWidget {
 }
 
 class Task {
-  String title; 
-  bool isCompleted; 
+  String title;
+  bool isCompleted;
 
   Task({required this.title, this.isCompleted = false});
 }
 
 // Main Home Screen (Stateless for now)
-class TodoHomeScreen extends StatelessWidget {
+class TodoHomeScreen extends StatefulWidget {
   const TodoHomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    List<Task> tasks = [
-      Task(title: 'Task 1', isCompleted: false),
-      Task(title: 'Task 2', isCompleted: true),
-      Task(title: 'Task 3', isCompleted: false),
-    ];
+  State<TodoHomeScreen> createState() => _TodoHomeScreenState();
+}
 
+class _TodoHomeScreenState extends State<TodoHomeScreen> {
+  List<Task> tasks = [
+    Task(title: 'Task 1', isCompleted: false),
+    Task(title: 'Task 2', isCompleted: true),
+    Task(title: 'Task 3', isCompleted: false),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text('Flutter Todo Workshop'), backgroundColor: Colors.blue),
       body: Center(
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.task_alt, size: 80, color: Colors.blue),
-            SizedBox(height: 16),
-            Text('Welcome to Flutter!', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
-            SizedBox(height: 8),
-            Text('Let\'s build a todo app together', style: TextStyle(fontSize: 16, color: Colors.grey)),
+            Container(
+              padding: EdgeInsets.all(16),
+              color: Colors.blue.shade50,
+              width: double.infinity,
+              child: Text('${tasks.length} Total Tasks', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            ),
+            // Task List
+            Expanded(
+              child: ListView.builder(
+                itemCount: tasks.length,
+                itemBuilder: (context, index) {
+                  Task task = tasks[index];
+
+                  return ListTile(
+                    leading: Icon(
+                      task.isCompleted ? Icons.check_box : Icons.check_box_outline_blank,
+                      color: task.isCompleted ? Colors.green : Colors.grey,
+                    ),
+                    title: Text(
+                      task.title,
+                      style: TextStyle(decoration: task.isCompleted ? TextDecoration.lineThrough : TextDecoration.none),
+                    ),
+                  );
+                },
+              ),
+            ),
           ],
         ),
       ),
