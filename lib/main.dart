@@ -54,6 +54,18 @@ class _TodoHomeScreenState extends State<TodoHomeScreen> {
     });
   }
 
+  final TextEditingController _taskController = TextEditingController();
+
+  // Add new task method
+  void _addTask() {
+    if (_taskController.text.isNotEmpty) {
+      setState(() {
+        tasks.add(Task(title: _taskController.text));
+        _taskController.clear();
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -67,6 +79,24 @@ class _TodoHomeScreenState extends State<TodoHomeScreen> {
               width: double.infinity,
               child: Text('${tasks.length} Total Tasks', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
             ),
+
+            // Add Task Input
+            Padding(
+              padding: EdgeInsets.all(16),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                      controller: _taskController,
+                      decoration: InputDecoration(hintText: 'Add a new task...', border: OutlineInputBorder()),
+                    ),
+                  ),
+                  SizedBox(width: 16),
+                  ElevatedButton(onPressed: _addTask, child: Text('Add')),
+                ],
+              ),
+            ),
+
             // Task List
             Expanded(
               child: ListView.builder(
